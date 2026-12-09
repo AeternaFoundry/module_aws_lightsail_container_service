@@ -17,6 +17,10 @@ Optional:
         - certificate (required, block):
             - certificate_name (required)
             - domain_names (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +41,11 @@ EOT
         certificate_name = string
         domain_names     = list(string)
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
